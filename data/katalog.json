@@ -215,5 +215,31 @@
       "batipuh",
       "sumatera barat"
     ]
+  },
+  {
+    "nama": "Papan bunga ucapan selamat Premium",
+    "slug": "papan-bunga-selamat-premium",
+    "kategori": "Papan Bunga Premium",
+    "harga": 500000,
+    "satuan": "per papan",
+    "badge": "premium",
+    "unggulan": false,
+    "gambar": "/gambar/whatsapp-image-2026-05-24-at-162136.webp",
+    "alt": "Papan bunga untuk ucapan selamat dengan tampilan premium",
+    "ringkas": "sampaikan ucapan selamat anda dengan tampilan papan bunga yang premium",
+    "ukuran": "200x120 cm",
+    "bahan": "premium",
+    "pengerjaan": "2 jam",
+    "termasuk": [
+      "papan bunga premium",
+      "2 mahkota besar",
+      "pengiriman sesuai alamat"
+    ],
+    "tags": [
+      "selamat",
+      "padang panjang",
+      "batipuh",
+      "X Koto"
+    ]
   }
 ]
