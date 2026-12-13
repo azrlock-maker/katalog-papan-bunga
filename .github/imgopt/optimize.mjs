@@ -4,6 +4,8 @@
  *
  * - Membuat/memperbarui file .webp di sebelah gambar sumber.
  * - Mencari kombinasi ukuran + kualitas WebP terbaik sampai <= target KB.
+ * - Menghapus gambar sumber (JPG/PNG/HEIC) setelah WebP berhasil dibuat,
+ *   supaya folder gambar/ hanya berisi WebP.
  * - Menulis ulang referensi gambar di semua berkas .json di dalam data/
  *   dari .jpg/.png ke .webp.
  *
@@ -77,6 +79,24 @@ function escapeRegex(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/**
+ * Hapus gambar sumber non-WebP setelah versi WebP-nya tersedia.
+ * Hanya dilakukan kalau file WebP benar-benar ada dan tidak kosong.
+ */
+function hapusSumber(file, webp) {
+  if (path.extname(file).toLowerCase() === ".webp") return false;
+  if (!fs.existsSync(webp)) return false;
+  if (!fs.statSync(webp).size) return false;
+  try {
+    fs.unlinkSync(file);
+    console.log(`  sumber dihapus: ${rel(file)}`);
+    return true;
+  } catch (e) {
+    console.warn(`  gagal hapus sumber: ${rel(file)} (${e.message})`);
+    return false;
+  }
+}
+
 async function optimalkan(file, targetBytes, maxEdge) {
   const ekstensi = path.extname(file).toLowerCase();
   const webp = file.replace(/\.[^./\\]+$/, ".webp");
@@ -88,7 +108,7 @@ async function optimalkan(file, targetBytes, maxEdge) {
     return { webp, diubah: false };
   }
 
-  // WebP hasil lama masih valid dan sumber tidak berubah -> lewati.
+  // WebP hasil lama masih valid dan sumber tidak berubah -> pakai WebP, buang sumber.
   if (ekstensi !== ".webp" && fs.existsSync(webp)) {
     const webpStat = fs.statSync(webp);
     const sumberStat = fs.statSync(file);
@@ -97,6 +117,7 @@ async function optimalkan(file, targetBytes, maxEdge) {
       sumberStat.mtimeMs <= webpStat.mtimeMs
     ) {
       console.log(`  lewati (webp sudah ada): ${rel(webp)}`);
+      hapusSumber(file, webp);
       return { webp, diubah: false };
     }
   }
@@ -163,6 +184,7 @@ async function optimalkan(file, targetBytes, maxEdge) {
   console.log(
     `  ${rel(file)} (${kb(ukuranAwal)}) -> ${rel(webp)} (${kb(terbaik.buffer.length)}, q=${terbaik.q}, ${terbaik.w}x${terbaik.h})`
   );
+  hapusSumber(file, webp);
   return { webp, diubah };
 }
 

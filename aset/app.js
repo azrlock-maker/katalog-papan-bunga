@@ -362,15 +362,26 @@
   if (lb) {
     var lbImg = document.getElementById("lb-img");
     var lbCap = document.getElementById("lb-caption");
-    var lbItems = Array.prototype.slice.call(document.querySelectorAll(".galeri-item"));
+    var lbDetail = document.getElementById("lb-detail");
+    var lbWa = document.getElementById("lb-wa");
+    var lbItems = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
     var lbIndex = 0;
     var galeriData = window.GALERI || [];
 
     function bukaLb(i) {
+      if (!lbItems.length) return;
       lbIndex = (i + lbItems.length) % lbItems.length;
       var item = galeriData[lbIndex] || {};
       if (lbImg) { lbImg.src = item.src || ""; lbImg.alt = item.judul || ""; }
       if (lbCap) lbCap.textContent = item.judul || "";
+      if (lbDetail) {
+        lbDetail.hidden = !item.detail;
+        if (item.detail) lbDetail.href = item.detail;
+      }
+      if (lbWa) {
+        lbWa.hidden = !item.wa;
+        if (item.wa) lbWa.href = item.wa;
+      }
       lb.setAttribute("aria-hidden", "false");
       document.body.classList.add("lb-open");
     }
@@ -399,6 +410,26 @@
       if (e.key === "ArrowLeft") navLb(-1);
       if (e.key === "ArrowRight") navLb(1);
     });
+
+    /* Geser foto dengan jari (kiri/kanan) di HP. */
+    var sentuhX = null;
+    lb.addEventListener(
+      "touchstart",
+      function (e) {
+        sentuhX = e.touches.length === 1 ? e.touches[0].clientX : null;
+      },
+      { passive: true },
+    );
+    lb.addEventListener(
+      "touchend",
+      function (e) {
+        if (sentuhX === null) return;
+        var geser = e.changedTouches[0].clientX - sentuhX;
+        sentuhX = null;
+        if (Math.abs(geser) > 45) navLb(geser < 0 ? 1 : -1);
+      },
+      { passive: true },
+    );
   }
 
   var tahun = document.getElementById("tahun");

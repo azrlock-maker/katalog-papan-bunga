@@ -257,16 +257,43 @@ const petaIkonKategori = {
 
 /* ----------------------------- Data turunan ---------------------------- */
 
+const slugDari = (teks) =>
+  String(teks || "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+for (const p of produk) {
+  if (p && p.nama && !p.gambar) console.warn(`[peringatan] Produk "${p.nama}" belum punya gambar.`);
+}
+
+// Form CMS cukup diisi nama, kategori, dan foto. Field lain diberi nilai
+// bawaan di sini supaya form tetap ringkas dan halaman tetap lengkap.
 produk = produk
-  .filter((p) => p && p.nama && p.slug)
-  .map((p) => ({
-    ...p,
-    badge: p.badge || "",
-    unggulan: Boolean(p.unggulan),
-    tags: Array.isArray(p.tags) ? p.tags : [],
-    termasuk: Array.isArray(p.termasuk) ? p.termasuk : [],
-    kategori: p.kategori || "Lainnya",
-  }));
+  .filter((p) => p && p.nama)
+  .map((p, i) => {
+    const nama = String(p.nama).trim();
+    const slug = (p.slug && String(p.slug).trim()) || slugDari(nama) || `produk-${i + 1}`;
+    return {
+      ...p,
+      nama,
+      slug,
+      badge: p.badge || "",
+      unggulan: Boolean(p.unggulan),
+      tags: Array.isArray(p.tags) ? p.tags : [],
+      kategori: p.kategori || (kategori[0] && kategori[0].nama) || "Lainnya",
+      gambar: p.gambar || "/gambar/og-default.webp",
+      fokusGambar: p.fokusGambar || "center",
+      satuan: p.satuan || "per papan",
+      harga: Number(p.harga) || Number(toko.hargaMulai) || 0,
+      alt: p.alt || `${nama} ${toko.nama}`.trim(),
+      ringkas: p.ringkas || `${nama} dari ${toko.nama}, dirangkai dari bunga artificial premium.`,
+      ukuran: p.ukuran || "2 x 1,2 meter",
+      bahan: p.bahan || "Bunga artificial premium",
+      pengerjaan: p.pengerjaan || "1 hari kerja",
+    };
+  });
 
 const namaKategori = new Set(kategori.map((k) => k.nama));
 const kategoriDipakai = new Set(produk.map((p) => p.kategori));
@@ -274,9 +301,6 @@ for (const nama of kategoriDipakai) {
   if (!namaKategori.has(nama)) {
     console.warn(`[peringatan] Kategori "${nama}" ada di katalog.json tetapi belum ada di kategori.json.`);
   }
-}
-for (const p of produk) {
-  if (!p.gambar) console.warn(`[peringatan] Produk "${p.nama}" belum punya gambar.`);
 }
 
 const produkUnggulan = produk.filter((p) => p.unggulan).slice(0, 6);
@@ -436,7 +460,7 @@ const layout = ({
   jalur,
   isi,
   aktif = "",
-  gambarOg = "/gambar/og-default.jpg",
+  gambarOg = "/gambar/og-default.webp",
   lebarOg = 1200,
   tinggiOg = 630,
   tipeOg = "website",
@@ -571,6 +595,24 @@ const kartuKategori = (k) => `
     </div>
   </a>`;
 
+/* Penampil foto layar penuh, dipakai halaman katalog dan galeri. */
+const penampilFoto = (label = "Penampil foto") => `
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="${label}">
+    <div class="lightbox-backdrop" data-lb-close></div>
+    <button class="lightbox-close" type="button" data-lb-close aria-label="Tutup">×</button>
+    <button class="lightbox-prev" type="button" data-lb-prev aria-label="Sebelumnya">‹</button>
+    <button class="lightbox-next" type="button" data-lb-next aria-label="Berikutnya">›</button>
+    <figure class="lightbox-figure">
+      <img id="lb-img" src="" alt="" />
+      <figcaption id="lb-caption"></figcaption>
+      <div class="lightbox-cta">
+        <a class="btn btn-gold btn-sm" id="lb-wa" href="#" target="_blank" rel="noopener" hidden>${ikon("wa")} Pesan via WhatsApp</a>
+        <a class="btn btn-outline btn-sm" id="lb-detail" href="#" hidden>Lihat detail</a>
+      </div>
+    </figure>
+  </div>`;
+
+
 /* ----------------------------- Skema SEO ------------------------------- */
 
 const skemaToko = {
@@ -580,7 +622,7 @@ const skemaToko = {
   name: toko.nama,
   description: toko.deskripsi,
   url: alamatAbsolut("/"),
-  image: alamatAbsolut(logoToko || "/gambar/og-default.jpg"),
+  image: alamatAbsolut(logoToko || "/gambar/og-default.webp"),
   logo: alamatAbsolut("/favicon.svg"),
   telephone: "+" + nomorWa,
   ...(toko.email ? { email: toko.email } : {}),
@@ -738,7 +780,7 @@ const beranda = () => {
           </ul>
         </div>
         <div class="hero-media">
-          ${imgWebp("/gambar/hero.jpg", "Papan bunga elegan rangkaian " + toko.nama, "1200", "1050", null, null, 'fetchpriority="high"')}
+          ${imgWebp("/gambar/hero.webp", "Papan bunga elegan rangkaian " + toko.nama, "1200", "1050", null, null, 'fetchpriority="high"')}
           <span class="hero-badge">Custom Design</span>
           <div class="hero-card">
             ${
@@ -820,7 +862,7 @@ const beranda = () => {
       <div class="container tentang-grid">
         <div class="tentang-media reveal">
           ${imgWebp(
-            gambarToko(toko.tentangGambar) || "/gambar/papan-bunga-grand-opening.jpg",
+            gambarToko(toko.tentangGambar) || "/gambar/papan-bunga-grand-opening.webp",
             toko.tentangGambarAlt || "Papan bunga grand opening buatan " + toko.nama,
             "1200",
             "900",
@@ -982,7 +1024,7 @@ const beranda = () => {
     aktif: "beranda",
     // OG image memakai JPG 1200x630 (kompatibel untuk WhatsApp/Facebook),
     // bukan logo WebP yang berukuran 400x400.
-    gambarOg: "/gambar/og-default.jpg",
+    gambarOg: "/gambar/og-default.webp",
     skema: [skemaToko, skemaFaq],
   });
 };
@@ -990,6 +1032,12 @@ const beranda = () => {
 /* ----------------------------- Halaman katalog ------------------------- */
 
 const halamanKatalog = () => {
+  const kategoriTerpakai = kategori
+    .map((k) => ({ ...k, jumlah: produk.filter((p) => p.kategori === k.nama).length }))
+    .filter((k) => k.jumlah > 0);
+
+  const slugKategoriNama = (nama) => (kategori.find((k) => k.nama === nama) || {}).slug || "";
+
   const isi = `
     <section class="page-hero">
       <div class="container">
@@ -1005,6 +1053,15 @@ const halamanKatalog = () => {
     <section class="section-tight">
       <div class="container">
         <div class="katalog-toolbar">
+          <div class="filter-chips feed-tabs" role="group" aria-label="Filter kategori">
+            <button class="chip" type="button" data-filter="semua" aria-pressed="true">Semua</button>
+            ${kategoriTerpakai
+              .map(
+                (k) =>
+                  `<button class="chip" type="button" data-filter="${esc(k.slug)}" aria-pressed="false">${esc(k.nama)}</button>`,
+              )
+              .join("")}
+          </div>
           <div class="search-box">
             ${ikon("cari")}
             <label class="sr-only" for="cari-produk">Cari papan bunga</label>
@@ -1014,14 +1071,18 @@ const halamanKatalog = () => {
 
         <p class="result-info" id="info-hasil">Menampilkan ${produk.length} produk</p>
 
-        <div class="produk-grid" id="daftar-produk">
+        <div class="feed-grid" id="daftar-produk">
           ${produk
             .map(
-              (p) => `
-          <div class="produk-item" data-kategori="${esc(kategori.find((k) => k.nama === p.kategori)?.slug || "")}" data-cari="${esc(
-                [p.nama, p.kategori, p.ringkas, ...(p.tags || [])].join(" ").toLowerCase(),
+              (p, i) => `
+          <div class="produk-item" data-kategori="${esc(slugKategoriNama(p.kategori))}" data-cari="${esc(
+                [p.nama, p.kategori, p.ringkas, ...p.tags].join(" ").toLowerCase(),
               )}">
-            ${kartuProduk(p)}
+            <button class="feed-card" type="button" data-lightbox="${i}" aria-label="Perbesar foto ${esc(p.nama)}">
+              ${imgWebp(p.gambar, p.alt, "900", "900", "lazy", "object-fit: cover; object-position: " + (p.fokusGambar || "center") + ";")}
+              ${p.badge ? `<span class="badge${p.badge === "Terlaris" || p.badge === "Premium" ? " badge-gold" : ""}">${esc(p.badge)}</span>` : ""}
+              <span class="feed-meta"><strong>${esc(p.nama)}</strong><span>${esc(p.kategori)}</span></span>
+            </button>
           </div>`,
             )
             .join("")}
@@ -1041,10 +1102,24 @@ const halamanKatalog = () => {
           <p>Kami menerima pesanan custom: bentuk hati, nama besar, warna sesuai brand, hingga ukuran khusus.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-gold" href="/katalog/?kategori=custom">Lihat pilihan custom</a>
+          <a class="btn btn-gold" href="${tautanWa("Halo " + toko.nama + ", saya ingin konsultasi desain papan bunga custom.")}" target="_blank" rel="noopener">Konsultasi desain custom</a>
         </div>
       </div>
-    </section>`;
+    </section>
+
+    ${penampilFoto("Foto papan bunga")}
+
+    <script>
+      window.GALERI = ${JSON.stringify(
+        produk.map((p) => ({
+          src: p.gambar,
+          judul: p.nama,
+          detail: `/produk/${p.slug}/`,
+          wa: tautanWa("Halo " + toko.nama + ", saya ingin pesan " + p.nama + ". Mohon info harga dan ketersediaan."),
+        })),
+      )};
+    </script>`;
+
 
   return layout({
     judul: `Katalog Papan Bunga ${toko.kota} | ${toko.nama}`,
@@ -1202,16 +1277,7 @@ const halamanGaleri = () => {
       </div>
     </section>
 
-    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
-      <div class="lightbox-backdrop" data-lb-close></div>
-      <button class="lightbox-close" type="button" data-lb-close aria-label="Tutup">×</button>
-      <button class="lightbox-prev" type="button" data-lb-prev aria-label="Sebelumnya">‹</button>
-      <button class="lightbox-next" type="button" data-lb-next aria-label="Berikutnya">›</button>
-      <figure class="lightbox-figure">
-        <img id="lb-img" src="" alt="" />
-        <figcaption id="lb-caption"></figcaption>
-      </figure>
-    </div>
+    ${penampilFoto("Foto galeri orderan")}
 
     <script>
       window.GALERI = ${JSON.stringify(semuaGambar.map((i) => ({ src: i.src, judul: i.judul })))};
@@ -1301,20 +1367,6 @@ const halamanProduk = (p) => {
               <div><dt>Area</dt><dd>${esc((toko.area || []).slice(0, 3).join(", "))} &amp; sekitarnya</dd></div>
             </dl>
           </div>
-        </div>
-
-        <div class="produk-isi">
-          <aside class="termasuk-box" style="grid-column: 1 / -1; max-width: 640px;">
-            <h2>Yang Anda dapatkan</h2>
-            <ul>
-              ${
-                p.termasuk.length
-                  ? p.termasuk.map((item) => `<li>${ikon("centang")} <span>${esc(item)}</span></li>`).join("")
-                  : `<li>${ikon("centang")} <span>Rangkaian bunga siap kirim</span></li>`
-              }
-            </ul>
-            <p class="catatan">Ingin mengubah warna, ukuran, atau tulisan? Sampaikan saat pemesanan, tim kami akan menyesuaikan tanpa biaya konsultasi.</p>
-          </aside>
         </div>
       </div>
     </section>
@@ -1555,7 +1607,8 @@ tulis("sitemap.xml", sitemap);
 tulis("robots.txt", robots);
 tulis(
   "_redirects",
-  `/*    /404.html   404
+  `/produk/Papan-Bunga-Double-Duka-Cita/     /produk/papan-bunga-double-duka-cita/    301
+/produk/Papan-Bunga-Double-Duka-Cita/*    /produk/papan-bunga-double-duka-cita/    301
 `,
 );
 
@@ -1565,7 +1618,7 @@ console.log(`  Halaman katalog : 1`);
 console.log(`  Halaman produk  : ${produk.length}`);
 console.log(`  Sitemap         : ${urlSitemap.length} URL`);
 console.log(`  Base URL        : ${tanpaGarisMiring(toko.url)}`);
-if (toko.url.includes("netlify.app")) {
+if (/netlify\.app|pages\.dev/.test(toko.url)) {
   console.log("");
   console.log("Catatan: ganti url di data/toko.json setelah website mendapat alamat tetap.");
 }

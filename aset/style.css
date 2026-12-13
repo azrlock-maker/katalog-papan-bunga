@@ -431,7 +431,6 @@ body,
 .search-box input,
 .empty-state,
 .harga-box,
-.termasuk-box,
 .breadcrumb,
 .tema-toggle {
   transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease;
@@ -699,10 +698,6 @@ body,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-}
-
-#daftar-produk {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .produk-grid.cols-4 {
@@ -1718,13 +1713,6 @@ body.lb-open {
   font-weight: 500;
 }
 
-.produk-isi {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 52px;
-  padding-top: 54px;
-}
-
 .prose h2 {
   font-size: 1.6rem;
   margin-bottom: 16px;
@@ -1737,38 +1725,6 @@ body.lb-open {
 
 .prose p:last-child {
   margin-bottom: 0;
-}
-
-.termasuk-box {
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 26px 28px;
-  align-self: start;
-}
-
-.termasuk-box h2 {
-  font-size: 1.2rem;
-  margin-bottom: 16px;
-}
-
-.termasuk-box ul {
-  display: grid;
-  gap: 11px;
-}
-
-.termasuk-box li {
-  display: flex;
-  gap: 10px;
-  font-size: 0.9rem;
-  color: var(--ink);
-  align-items: flex-start;
-}
-
-.termasuk-box svg {
-  color: var(--icon-brand);
-  flex: none;
-  margin-top: 3px;
 }
 
 .catatan {
@@ -1881,8 +1837,7 @@ body.lb-open {
 
   .hero-grid,
   .tentang-grid,
-  .produk-detail,
-  .produk-isi {
+  .produk-detail {
     grid-template-columns: 1fr;
     gap: 40px;
   }
@@ -1916,10 +1871,6 @@ body.lb-open {
     grid-template-columns: 1fr;
   }
 
-  .produk-isi {
-    padding-top: 42px;
-  }
-
   .tentang-media img {
     height: auto;
   }
@@ -1927,8 +1878,7 @@ body.lb-open {
 
 @media (max-width: 760px) {
   .produk-grid,
-  .produk-grid.cols-4,
-  #daftar-produk {
+  .produk-grid.cols-4 {
     grid-template-columns: 1fr;
   }
 
@@ -2100,10 +2050,6 @@ body.lb-open {
     max-width: none;
   }
 
-  .termasuk-box {
-    padding: 22px 20px;
-  }
-
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
@@ -2252,12 +2198,12 @@ body.lb-open {
     max-width: 100vw;
     max-height: 100vh;
     max-height: 100dvh;
-    padding: 0 12px 84px;
+    padding: 0 12px 128px;
   }
   .lightbox-figure img {
     max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 160px);
-    max-height: calc(100dvh - 160px);
+    max-height: calc(100vh - 260px);
+    max-height: calc(100dvh - 260px);
   }
   .lightbox-figure figcaption {
     max-width: calc(100vw - 24px);
@@ -2389,6 +2335,157 @@ body.lb-open {
 @media (max-width: 600px) {
   .ulasan-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------- Feed katalog (gaya Instagram) ------------------- */
+
+.feed-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 2px 2px 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.feed-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.feed-tabs .chip {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.feed-grid .produk-item {
+  display: block;
+  min-width: 0;
+}
+
+.feed-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.feed-card picture,
+.feed-card img {
+  display: block;
+  width: 100%;
+}
+
+.feed-card picture {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.feed-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  transition: transform 0.5s ease, filter 0.2s ease;
+}
+
+.feed-card:hover img,
+.feed-card:focus-visible img {
+  filter: brightness(0.94);
+}
+
+.feed-card .badge {
+  top: 8px;
+  left: 8px;
+  padding: 5px 9px;
+  font-size: 0.58rem;
+}
+
+.feed-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 2px 0;
+}
+
+.feed-meta strong {
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--heading);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.feed-meta span {
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Tombol aksi di dalam penampil foto. */
+.lightbox-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.lightbox-cta .btn[hidden] {
+  display: none;
+}
+
+/* Tombol di dalam penampil foto tampil di atas latar gelap. */
+.lightbox-cta .btn-outline {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lightbox-cta .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+  color: #fff;
+}
+
+@media (min-width: 600px) {
+  .feed-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (min-width: 900px) {
+  .feed-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .feed-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

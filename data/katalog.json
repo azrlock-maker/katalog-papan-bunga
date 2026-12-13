@@ -14,11 +14,6 @@
     "ukuran": "2 x 1,2 meter",
     "bahan": "Bunga artificial premium",
     "pengerjaan": "1 hari kerja",
-    "termasuk": [
-      "Rangkaian bunga 1 titik ",
-      "Papan dan tulisan custom",
-      "Pengiriman sesuai alamat "
-    ],
     "tags": [
       "selamat",
       "sukses",
@@ -41,12 +36,6 @@
     "ukuran": "2 x 1,2 meter",
     "bahan": "Bunga artificial",
     "pengerjaan": "1 hari kerja (bisa dipercepat sesuai ketersediaan)",
-    "termasuk": [
-      "Rangkaian bunga dua sisi",
-      "Papan dan tulisan belasungkawa",
-      "Kartu ucapan pengirim",
-      "Pengiriman area Padang Panjang"
-    ],
     "tags": [
       "duka",
       "belasungkawa",
@@ -68,11 +57,6 @@
     "ukuran": "2 x 1,2 meter",
     "bahan": "Bunga artificial premium & ornamen",
     "pengerjaan": "1 hari kerja",
-    "termasuk": [
-      "Rangkaian bunga satu titik",
-      "Tulisan nama perusahaan custom",
-      "Pengiriman area Padang Panjang"
-    ],
     "tags": [
       "grand opening",
       "pembukaan",
@@ -94,11 +78,6 @@
     "ukuran": "2 x 1 meter",
     "bahan": "Bunga artificial premium",
     "pengerjaan": "1 hari kerja",
-    "termasuk": [
-      "Rangkaian bunga satu titik",
-      "Tulisan nama dan gelar custom",
-      "Pengiriman area Padang Panjang"
-    ],
     "tags": [
       "wisuda",
       "lulus",
@@ -121,11 +100,6 @@
     "ukuran": "2 x 1 meter",
     "bahan": "Bunga artificial premium & aksen emas",
     "pengerjaan": "1 - 2 hari kerja",
-    "termasuk": [
-      "Rangkaian bunga satu titik",
-      "Tulisan nama mempelai custom",
-      "Antar sesuai alamat"
-    ],
     "tags": [
       "pernikahan",
       "wedding",
@@ -148,12 +122,6 @@
     "ukuran": "2 x 1,2 meter (bisa disesuaikan)",
     "bahan": "Bunga sesuai pilihan & papan custom",
     "pengerjaan": "1 hari kerja",
-    "termasuk": [
-      "Konsultasi desain",
-      "Tulisan dan warna custom",
-      "Mockup sebelum produksi",
-      "Pengiriman area Padang Panjang"
-    ],
     "tags": [
       "custom",
       "nama",
@@ -176,11 +144,6 @@
     "ukuran": "4 x 1,2 meter",
     "bahan": "Premium",
     "pengerjaan": "1 hari kerja (bisa dipercepat sesuai ketersediaan)",
-    "termasuk": [
-      "Papan gandeng dengan tampilan lebih besar",
-      "Tulisan sesuai request",
-      "Pengantaran sesuai alamat"
-    ],
     "tags": [
       "wedding",
       "terpercaya",
@@ -191,7 +154,7 @@
   },
   {
     "nama": "Papan Bunga Double Duka Cita",
-    "slug": "Papan-Bunga-Double-Duka-Cita",
+    "slug": "papan-bunga-double-duka-cita",
     "kategori": "Papan Bunga Double",
     "harga": 375000,
     "satuan": "per rangkaian",
@@ -203,11 +166,6 @@
     "ukuran": "4 x 1,2 meter",
     "bahan": "Premium",
     "pengerjaan": "2 Jam",
-    "termasuk": [
-      "Papan bunga dengan mahkota menengah",
-      "Tulisan custom",
-      "Antar sesuai lokasi"
-    ],
     "tags": [
       "duka cita",
       "murah",
@@ -230,11 +188,6 @@
     "ukuran": "200x120 cm",
     "bahan": "premium",
     "pengerjaan": "2 jam",
-    "termasuk": [
-      "papan bunga premium",
-      "2 mahkota besar",
-      "pengiriman sesuai alamat"
-    ],
     "tags": [
       "selamat",
       "padang panjang",

@@ -17,7 +17,7 @@ media:
       workflow: kompres-gambar.yml
       confirm:
         title: Optimalkan semua gambar?
-        message: "Foto di folder gambar akan dibuatkan versi WebP ±200 KB dan referensi di data/*.json diperbarui."
+        message: "Foto di folder gambar akan dibuatkan versi WebP ±200 KB, referensi di data/*.json diperbarui, lalu file asli (JPG/PNG/HEIC) dihapus. Hanya WebP yang disimpan."
         button: Optimalkan sekarang
 
 content:
@@ -27,16 +27,20 @@ content:
     path: data/katalog.json
     format: json
     list: true
+    # Form sengaja dibuat ringkas: cukup foto, nama, kategori, dan keterangan.
+    # Ukuran, bahan, lama pengerjaan, "yang didapat", dan kata kunci diisi
+    # otomatis oleh build.js supaya tidak perlu diisi manual.
     fields:
+      - name: gambar
+        label: Foto papan bunga
+        type: image
+        required: true
+        description: "Unggah 1 foto. Ukuran bebas; setelah disimpan otomatis dijadikan WebP."
       - name: nama
         label: Nama produk
         type: string
         required: true
-      - name: slug
-        label: Alamat halaman (slug)
-        type: string
-        required: true
-        description: "Huruf kecil, pakai tanda hubung, tanpa spasi. Contoh: papan-bunga-duka-cita. Jangan diubah setelah website dikenal mesin pencari."
+        description: "Contoh: Papan Bunga Duka Cita"
       - name: kategori
         label: Kategori
         type: select
@@ -48,68 +52,18 @@ content:
             - Papan Bunga Standard Mahkota 2 Titik
             - Papan Bunga Premium
             - Papan Bunga Exclusive
-      - name: harga
-        label: Harga (Rupiah, angka saja)
-        type: number
-        required: true
-      - name: satuan
-        label: Satuan harga
-        type: string
-        description: "Contoh: per papan, per rangkaian."
+      - name: ringkas
+        label: Keterangan singkat
+        type: text
+        description: "1 kalimat saja. Tampil di bawah nama produk dan di hasil pencarian Google."
       - name: badge
         label: Label kecil (opsional)
         type: string
-        description: "Contoh: Terlaris, Premium, Hemat. Kosongkan bila tidak perlu."
+        description: "Contoh: Terlaris, Hemat. Kosongkan bila tidak perlu."
       - name: unggulan
         label: Tampilkan di beranda
         type: boolean
-        description: "Aktifkan untuk 6 produk terbaik Anda."
-      - name: gambar
-        label: Foto produk
-        type: image
-        required: true
-        description: "Rasio 4:3 (mis. 1200 x 900 px). Crop manual. Maks 2 MB; kompres dulu jika lebih besar. Format: JPG, PNG, WebP."
-      - name: fokusGambar
-        label: Fokus tampilan foto
-        type: select
-        options:
-          values:
-            - center
-            - top
-            - bottom
-            - left
-            - right
-            - top left
-            - top right
-            - bottom left
-            - bottom right
-        description: "Pilih bagian foto yang diprioritaskan saat gambar dipotong (cover). Default: center."
-      - name: alt
-        label: Keterangan foto
-        type: string
-        description: "Jelaskan isi foto untuk mesin pencari dan pembaca layar."
-      - name: ringkas
-        label: Deskripsi singkat
-        type: text
-        description: "1-2 kalimat, tampil di kartu katalog dan hasil pencarian Google."
-      - name: ukuran
-        label: Ukuran
-        type: string
-      - name: bahan
-        label: Bahan
-        type: string
-      - name: pengerjaan
-        label: Lama pengerjaan
-        type: string
-      - name: termasuk
-        label: Yang didapat pembeli
-        type: string
-        list: true
-      - name: tags
-        label: Kata kunci pencarian
-        type: string
-        list: true
-        description: "Kata lain yang mungkin diketik pelanggan, mis. takziah, wisuda."
+        description: "Aktifkan untuk produk terbaik Anda."
 
   - name: kategori
     label: Kategori
@@ -242,7 +196,7 @@ content:
         label: Alamat website
         type: string
         required: true
-        description: "Contoh: https://akioflorist.netlify.app atau domain sendiri. Tanpa garis miring di akhir."
+        description: "Contoh: https://akioflorist.pages.dev atau domain sendiri. Tanpa garis miring di akhir."
       - name: whatsapp
         label: Nomor WhatsApp
         type: string
