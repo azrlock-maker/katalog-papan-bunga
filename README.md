@@ -50,9 +50,13 @@ berisi:
   "gambar": "/gambar/foto-papan-bunga.webp",
   "nama": "Papan Bunga Duka Cita",
   "kategori": "Papan Bunga Standard",
-  "ringkas": "Ungkapan belasungkawa, siap diantar cepat."
+  "ringkas": "Ungkapan belasungkawa, siap diantar cepat.",
+  "harga": 200000
 }
 ```
+
+`harga` opsional (angka saja, tanpa titik). Kalau dikosongkan, dipakai `hargaMulai`
+dari Pengaturan Toko. Harga hanya tampil bila `tampilkanHarga` bernilai `true`.
 
 `build.js` mengisi sendiri alamat halaman (slug), ukuran, bahan, lama pengerjaan,
 dan kata kunci pencarian jika tidak diisi. Halaman katalog menampilkan foto dalam

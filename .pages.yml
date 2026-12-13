@@ -28,8 +28,8 @@ content:
     format: json
     list: true
     # Form sengaja dibuat ringkas: cukup foto, nama, kategori, dan keterangan.
-    # Ukuran, bahan, lama pengerjaan, "yang didapat", dan kata kunci diisi
-    # otomatis oleh build.js supaya tidak perlu diisi manual.
+    # Ukuran, bahan, lama pengerjaan, dan kata kunci pencarian diisi otomatis
+    # oleh build.js supaya tidak perlu diisi manual.
     fields:
       - name: gambar
         label: Foto papan bunga
@@ -52,6 +52,10 @@ content:
             - Papan Bunga Standard Mahkota 2 Titik
             - Papan Bunga Premium
             - Papan Bunga Exclusive
+      - name: harga
+        label: Harga (opsional)
+        type: number
+        description: "Angka saja tanpa titik, contoh: 200000. Kosongkan untuk memakai 'Harga mulai' di Pengaturan Toko. Hanya tampil bila 'Tampilkan harga' diaktifkan."
       - name: ringkas
         label: Keterangan singkat
         type: text
